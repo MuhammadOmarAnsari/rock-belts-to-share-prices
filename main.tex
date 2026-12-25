@@ -1,0 +1,835 @@
+\documentclass[11pt]{article}
+\usepackage{report-style}
+\usepackage{tabularx}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage{xurl}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\rupee}{Rs.\,}
+\hypersetup{
+  pdftitle={From Rock Belts to Share Prices: Himalayan hydropower, Gondwana coal, and their transmission to Indian GDP and equities},
+  pdfauthor={Omar Ansari},
+  pdfsubject={Technical report on geological composition and economic transmission in India},
+  pdfkeywords={economic geology, Gondwana coal, Himalayan hydropower, India, national accounts, event study}
+}
+
+\begin{document}
+
+\reporttitle
+  {From Rock Belts to Share Prices}
+  {Himalayan hydropower, Gondwana coal, and their transmission to Indian GDP and equities}
+  {Report 5 \textperiodcentered\ Version 1.0}
+  {December 2026}
+
+\begin{abstract}
+\noindent Gondwana strata contained about 99.58\% of India's inventoried geological coal resources as of 1 April 2025. Coal-fired stations generated about 71\% of reported electricity in FY2024--25. Himalayan carbonates supply local cement plants, and the range's relief and river network support hydropower. Local rock structure, sediment, and slope hazards affect the cost and reliability of those projects.~\cite{yin,raniganj,coal,cea}
+
+\noindent I connect the geology and national accounts to a 71-station Himalayan hydropower case study. Among 5,484 additional seasonal forecast windows, 312 reached at least 90\% unavailable capacity within seven days. An expanded ensemble's improvement over its predecessor was statistically inconclusive, and a simpler station-and-region forecast scored better. For seven plants affected by the July 2023 floods, the advance revenue scenario was \rupee 2.82 crore, while reported revenue losses totalled \rupee 111.68 crore over partly longer intervals. The Teesta case shows how insured damage, interruption, and cash received diverge.~\cite{hydrowork,parljuly,nhpcannual}
+
+\noindent Across two coal episodes and two Himalayan disruptions, the equal-weight portfolio of the March 2025 BSE top ten had Nifty 50-adjusted three-session returns between \ensuremath{-}0.35 and +0.59 percentage points. All four pointwise 95\% forecast intervals included zero. In six matched hydro incidents, the companion study reports mean two-session abnormal issuer returns ranging from \ensuremath{-}1.51\% at onset to \ensuremath{-}0.10\% from the trading date after disclosure. The production and financial records document exposure at individual facilities. The study does not estimate the share of GDP attributable to either geological setting.~\cite{nsdl,prices,nifty,hydrowork}
+\end{abstract}
+
+\reportkeywords{economic geology, Gondwana coal, Himalayan hydropower, India, national accounts, event study}
+
+\statusbox{\textbf{Status and scope.} This is a technical report, not a peer-reviewed publication. It is a research synthesis of two companion author working papers on Himalayan hydropower outage risk and on the transmission of Gondwana coal and Himalayan geology to Indian GDP and listed equities. The empirical results are retrospective and descriptive and do not establish causal GDP shares or a uniform equity premium. The underlying hydropower panel, scored station-level forecast windows, and companion model and issuer code are not publicly redistributed. The public repository contains this report, its source, figures, and selected analysis code for method inspection; running that code requires withheld inputs.}
+
+\section{Research question and scope}
+
+How do differences in rock composition and structure change the volume, quality, and reliability of economically useful output, and how far do those changes reach into Indian GDP and large-cap share prices? The analysis follows three links. Geological properties determine what can be extracted or built and at what cost. Production and disruptions enter national accounts through domestic value added and substitution across inputs. Share prices respond when investors revise expectations about cash flows or risk.
+
+The Indian Himalayan fold-and-thrust belt is described using its four conventional tectonostratigraphic divisions. Peninsular Gondwana basins refer to the Indian fault-controlled sedimentary successions represented by the Damodar--Koel, Son--Mahanadi, Pranhita--Godavari--Wardha, and Satpura systems. The terms identify different kinds of geological units. A tectonostratigraphic belt is a structural and stratigraphic division of an orogen. Gondwana here identifies a set of sedimentary successions preserved in multiple basins. Gondwana rocks also occur in parts of the Darjeeling--Sikkim Lesser Himalaya, where younger thrusting incorporated them into the mountain belt. This overlap is retained in the interpretation.~\cite{yin,kumaun,raniganj,darjeeling}
+
+The geology and national accounts establish what each setting contributes to India's production system. The hydropower study then follows one Himalayan exposure from catchment and station unavailability through foregone energy, regulated receipts, and insurance. The equity analysis tests both the fixed top-ten cohort and the sensitivity of directly exposed operators to the timing of disclosure. This design keeps the relevant units separate: tonnes and kilowatt-hours for production, rupees of value added for GDP, plant-level cash receipts for operator exposure, and market-adjusted returns for equity prices.~\cite{hydrowork,mospi,mac}
+
+FY2024--25 is the common operating and GDP benchmark. The hydropower panel spans 2020--26. Earlier equity events are analysed for a cohort fixed at the 31 March 2025 BSE ranking. Their dates and their statistical windows are stated separately in Section 6. A belt-specific GDP contribution would require site-level output and input attribution and a defined alternative supply scenario.
+
+\section{Geological composition and structure}
+
+\subsection{The Himalayan belts}
+
+The India--Asia collision thickened and shortened the northern Indian continental margin. Thrusting, metamorphism, partial melting, erosion, and foreland sedimentation juxtaposed rocks formed under very different conditions. The age of a limestone, sedimentary protolith, or granite and the age of its Himalayan deformation are separate measurements. Figure 1 shows the north-to-south relationships summarised in Table 1. The rocks and structural boundaries vary along the range.~\cite{yin,kumaun,leuco}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 1.} Representative Himalayan rocks and economically relevant properties}
+\small
+\begin{tabularx}{\linewidth}{@{} Y{0.13\linewidth} L Y{0.37\linewidth} @{}}
+\toprule
+\textbf{Belt} & \textbf{Representative lithology and setting} & \textbf{Economic and engineering relevance} \\
+\midrule
+Tethyan & Limestone, dolostone, shale, slate, and sandstone. Many units record deposition on the northern Indian marine margin. & Carbonate chemistry affects industrial suitability. Fractures and dissolution can affect seepage. \\
+Greater & Gneiss, mica schist, migmatite, quartzite, local marble and calc-silicate rocks, and leucogranite. & Intact crystalline rock can form strong foundations. Joints, foliation, and shear zones control site performance. \\
+Lesser & Quartzite, slate, phyllite, schist, limestone, and dolostone, with local crystalline units. & Selected carbonates supply cement raw material. Weak layers and cleavage can raise excavation and slope costs. \\
+Sub-Himalaya & Siwalik mudstone, sandstone, and conglomerate deposited in the foreland. & Variable cementation and weak beds affect road cuts, slopes, and sediment delivery. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Order is broadly north to south. Lithologies and boundary relations vary along strike.~\cite{yin,kumaun,leuco}\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/himalayan-rock-profile.png}
+\caption*{\textbf{Figure 1.} Generalised section across the Indian Himalayan belts. STD is the South Tibetan Detachment. MCT, MBT, and MFT are the Main Central, Main Boundary, and Main Frontal thrusts. Patterns distinguish representative rock packages. Geometry and topography are schematic.~\cite{yin,kumaun}}
+\end{figure}
+
+The Tethyan Himalaya preserves much of the sedimentary record of the northern Indian margin. Its carbonates and siliciclastic units record changing marine conditions, and some are weakly metamorphosed. The Greater Himalaya exposes deeply reworked crust. Quartz and feldspar are common in the gneisses and leucogranites, with mica, garnet, or aluminosilicates in appropriate bulk compositions. Migmatite records partial melting, and some of the melt crystallised as leucogranite. Analyses of 27 North Sikkim leucogranite samples found 70.91--74.9\% silica by mass, a site-specific indication of their felsic composition. Quartzite and calc-silicate rocks reflect the diversity of the original sedimentary protoliths.~\cite{yin,leuco}
+
+The Lesser Himalaya includes substantial metasedimentary sequences, with strong quartzite, foliated slate or phyllite, carbonate beds, and local crystalline units. Its mechanical properties can change substantially across bedding, cleavage, and faults. The Siwaliks record erosion of the rising mountain chain into the foreland. Their mudstone, sandstone, and conglomerate vary in grain size and cementation. The South Tibetan Detachment, Main Central Thrust, Main Boundary Thrust, and Main Frontal Thrust help organise the regional succession. For any particular civil work, the orientation and condition of discontinuities at the site can matter more than the broad belt label.~\cite{yin,kumaun}
+
+\subsection{The peninsular Gondwana basins}
+
+Fault-controlled subsidence created accommodation for thick continental sediments on older Indian crust. Fluvial channels deposited sand and gravel. Finer material accumulated on floodplains and in standing water. Where plant matter accumulated under waterlogged conditions, peat could persist and later become coal during burial. Migration of channels, varying rates of sediment influx, and later faulting explain why seams may split, change thickness, or contain mineral-rich partings over relatively short distances. Local marine or brackish influence has also been reported in portions of the Damodar succession. Figure 2 places the principal coal-bearing intervals within that succession.~\cite{raniganj,godavari,damodar}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 2.} Representative Gondwana succession and implications for coal}
+\small
+\begin{tabularx}{\linewidth}{@{} Y{0.17\linewidth} L Y{0.33\linewidth} @{}}
+\toprule
+\textbf{Interval} & \textbf{Characteristic rocks} & \textbf{Economic interpretation} \\
+\midrule
+Talchir & Diamictite, sandstone, siltstone, and shale. Glacial or glacially influenced basal facies are common. & Records initial basin fill. Principal commercial coal seams generally occur higher in the succession. \\
+Barakar & Commonly feldspathic sandstone with conglomerate, siltstone, shale, carbonaceous shale, and coal. & Major coal-bearing interval. Seam continuity, partings, depth, and washability affect saleable output. \\
+Barren Measures & Mainly clastic sedimentary rocks. Coal is generally sparse in the classic Damodar section. & Can separate productive intervals and add to the depth of a target seam. \\
+Raniganj and equivalents & Sandstone, shale, carbonaceous beds, and coal in parts of the late Permian succession. & Commercial seams in selected fields may differ from Barakar seams in grade and mine conditions. \\
+Younger successions & Sandstone, mudstone, red beds, and locally other facies, with basin-specific ages and names. & Cover can affect mine access and stripping. Coal occurrence varies by basin. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize This table is a broad lithostratigraphic guide. Formation equivalence is basin-specific.~\cite{raniganj,godavari,damodar}\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/gondwana-stratigraphic-profile.png}
+\caption*{\textbf{Figure 2.} Generalised Gondwana rock profile from the Damodar succession. Black bands locate illustrative coal seams within Barakar and Raniganj strata. Formation thickness and seam count vary among coalfields.~\cite{raniganj,damodar}}
+\end{figure}
+
+The named intervals are most readily compared in the classic Damodar succession. Equivalents and contacts require basin-specific correlation in the Son--Mahanadi, Pranhita--Godavari, and other systems. Jharia and West Bokaro illustrate the metallurgical coal role of the Damodar system. Sohagpur West in the Son--South Rewa area illustrates a second use of coal-bearing strata, the production of methane from coal seams. The geology explains where these opportunities occur, while mining rights, engineering, markets, and transport determine whether they become commercial output.~\cite{raniganj,dgh,tata,ril}
+
+\subsection{Why composition changes economic outcomes}
+
+An economic comparison of thermal coal begins with useful heat at the plant. Moisture and mineral matter dilute usable fuel per tonne. Mineral matter contributes to combustion ash and changes ash handling, freight per unit of energy, and operating requirements. India grades non-coking coal by gross calorific value and coking coal by ash content. Metallurgical use also depends on whether the coal contributes suitable properties to a coke blend. Washing can improve grade, while lowering the fraction of raw feed that becomes clean coal. Depth, overburden, seam thickness, roof conditions, water inflow, and fault offsets separately affect the cost of recovering a tonne.~\cite{coal,grading,wash,jsw}
+
+The corresponding Himalayan measures differ by activity. For cement, calcium carbonate content and the balance of silica, alumina, iron, and magnesium determine blending needs and commercial suitability. At a dam or tunnel, permeability, weak seams, foliation, shear zones, and joint geometry govern foundation treatment, seepage, or excavation support. Strong intact gneiss can provide favourable foundation rock while fractured gneiss at the same site can require substantial treatment. Hydropower draws energy from water flow and hydraulic head. Orogenic relief helps provide head, and site geology helps determine the cost and reliability of developing it.~\cite{ibm,kumaun,hydro}
+
+\section{Effects on Indian GDP}
+
+\subsection{Direct value added and downstream dependence}
+
+A mine's direct gross value added, or GVA, is its output at basic prices less intermediate consumption. Rail freight, power generation, clinker production, and steelmaking each add value at a separate stage. Adding gross mine, electricity, and factory sales counts input values repeatedly. GDP at market prices equals aggregate GVA at basic prices plus taxes less subsidies on products. Physical resource inventories, annual production tonnage, and GDP contributions therefore require different denominators.~\cite{mospi,sut}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 3.} National operating and accounting benchmarks}
+\small
+\begin{tabularx}{\linewidth}{@{} Y{0.25\linewidth} R{0.15\linewidth} L @{}}
+\toprule
+\textbf{Measure} & \textbf{Reported value} & \textbf{Interpretation} \\
+\midrule
+Gondwana coal resources, 1 Apr 2025 & 399.02 bn tonnes & About 99.58\% of the 400.72 bn tonne national coal inventory. Lignite is inventoried separately. \\
+Indian raw coal output & 1,047.52 Mt & FY2024--25. Up 4.98\% year over year. \\
+Coal India group raw coal output & 781.06 Mt & 74.56\% of the national raw coal total. \\
+Indian coal imports & 243.63 Mt & Includes 57.58 Mt of coking coal. Coke is counted separately. \\
+Coal-fired generation & 1,298.87 bn kWh & About 71.0\% of the CEA headline total of 1,829.70 bn kWh. \\
+Domestic large-hydro generation & 148.63 bn kWh & 8.12\% of the same national generation total. \\
+Mining and quarrying GVA & \rupee 5.73 lakh crore & 1.98\% of national GVA and 1.80\% of nominal GDP. Covers the entire sector. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize FY2024--25 unless noted. Mt means million tonnes. The electricity denominator includes a small quantity of hydro imported from Bhutan.~\cite{coal,coaloutput,imports,cea,mospi}\end{minipage}
+\end{table}
+
+The data establish the scale of coal dependence and the scale of the overall mining sector. The coal inventory is a stock of geological resources identified within specified seam and depth criteria. The production figure is an annual flow. The Gondwana share of the national coal inventory cannot be used as the Gondwana share of annual output, still less as a share of national GVA. The 1.80\% mining-to-GDP ratio includes coal, petroleum and gas, metallic and non-metallic mining, and quarrying. FY2024--25 denominators in Table 3 use the same February 2026 national-accounts release. The August revision subsequently changed nominal GDP from \rupee 318.07 lakh crore to \rupee 317.99 lakh crore.~\cite{coal,inventory,mospi,revision}
+
+\subsection{Gondwana coal, electricity, and steel}
+
+Coal reaches macroeconomic output through both availability and cost. A mine can increase production with little immediate gain at the plant if rail dispatch is constrained or the delivered grade is lower. A disruption can have a larger effect when inventories are already low and replacement generation is scarce. The October 2021 shortage combined heavy rain in mining areas with recovering electricity demand, expensive imported fuel, and inadequate inventory accumulation. In that episode, substantial geological resources coexisted with binding short-run limits on usable supply.~\cite{iea,coalstmt}
+
+Steel provides a separate channel. In FY2024--25 India produced approximately 59.6 million tonnes of raw coking coal and imported 57.58 million tonnes of coking coal. The domestic measure is raw mine output. Washing losses and coke-blend specifications mean these quantities cannot be treated as interchangeable. Tata Steel reported meeting about 25\% of its clean-coal needs from captive collieries and pits in Jharia and West Bokaro. JSW Steel reported roughly 54\% average washery yield across a specified set of domestic sources and sought access to Australian hard coking coal. Useful measures of the transmission are clean-coal yield, delivered cost, and effects on coke and furnace performance.~\cite{coalprod,imports,tata,jsw}
+
+Imported coal adds exposure to exchange rates, freight, and international prices. A suitable imported blend can also protect Indian steel output where a domestic substitute is unavailable. Domestic supply supports GDP through the domestic GVA it generates and through downstream production that it makes possible relative to the available alternatives. These links are conditional on rail capacity, washery performance, furnace design, and the time allowed for substitution.~\cite{sut,wash,jsw}
+
+For scale, consider a hypothetical increase of 10 million tonnes of delivered coal with \rupee 700 of domestic extraction GVA per tonne. This corresponds to \rupee 700 crore of direct GVA, about 0.0022\% of the FY2024--25 GDP benchmark. At 3,500 kcal/kg and a gross heat rate of 2,400 kcal/kWh, the fuel could support about 14.6 billion kWh of gross generation before auxiliary consumption. That is an engineering conversion under the stated assumptions. Incremental GDP depends on whether the electricity displaces another source or serves production that would otherwise be lost.~\cite{mospi,cerc}
+
+\subsection{Himalayan limestone, hydropower, and disruptions}
+
+Himachal Pradesh produced 13.7 million tonnes of limestone in FY2023--24, about 3.0\% of the 451.0 million tonnes reported nationally in the same Indian Bureau of Mines summary. Limestone is bulky, so a suitable local deposit can be important to the economics of a particular clinker works despite a small national production share. UltraTech reports limestone and shale production at Baga--Bhalag in Himachal Pradesh. Quarrying, clinker manufacture, cement grinding, and freight enter separate value-added categories.~\cite{ibm,ultramine}
+
+The Central Electricity Authority assessed roughly 133.4 GW of economically exploitable conventional hydro capacity nationwide in schemes above 25 MW. Its basin figures include around 62.7 GW in the Brahmaputra, 32.3 GW in the Indus, and 15.6 GW in the Ganga. Those are prospective basin-level capacities. Actual generation depends on commissioning, flow, sediment, availability, and transmission. NHPC's 800 MW Parbati-II project has design energy of about 3.12 billion kWh in a 90\%-dependable year. Its units began commercial operation in April 2025, after the fiscal year used for Table 3. The national large-hydro generation total also includes non-Himalayan catchments.~\cite{hydro,parbati,cea}
+
+A disruption can cut a hydro plant's output while electricity is supplied by another station. The economic loss then depends on replacement costs and fuel imports. Where replacement is limited, downstream users may curtail production. Physical loss of a dam, tunnel, or other asset reduces the capital stock. Lost generation reduces current production, while domestic reconstruction generates value added during repair. These measures capture different economic effects. Similar reasoning applies when unstable slopes or damaged access routes interrupt quarrying or cement deliveries.~\cite{mospi,sut,nhpc}
+
+\subsection{Limits of belt-specific GDP attribution}
+
+An estimate of the GDP effect of either geological setting would need a counterfactual specifying how the same power, steel, cement, and transport services would be supplied under different resource and engineering constraints. In the short run, existing boilers, rail routes, contracts, and cement plant locations limit substitution. Longer-run investment and sourcing can change those limits. A full accounting would link named mines, quarries, and projects to mapped geology and match output and intermediate consumption to company and national accounts. The published figures support the direction and scale of the main channels, while leaving the aggregate counterfactual unresolved.~\cite{sut,inventory,iea}
+
+\section{Himalayan hydropower as a test of the economic transmission}
+
+\subsection{From catchment exposure to the outage measure}
+
+Hydropower connects Himalayan relief and rock structure to production through a specific facility. The effective catchment controls runoff and the delivery of sediment or debris, while rock quality and discontinuities matter at intakes, tunnels, and foundations. A disturbance can affect several projects along one river. SJVN's Rampur station uses the tailrace water of upstream Nathpa Jhakri on the Sutlej, creating an engineering dependency in addition to shared exposure to catchment conditions. That relationship illustrates why treating nearby facilities as independent observations can misstate uncertainty. The documented sediment episode of 9--10 August 2022 affected both. The companion analysis gives mean generation of 11.915 million kWh per station-day over those four station-days, against 24.902 million kWh on 17 nearby comparison dates. The comparison describes a shared episode.~\cite{schwanghart,sjvn,cercsutlej,hydrowork}
+
+The companion hydropower study linked 71 operating stations from an initial screen of 197 candidate records. The sample contains 38 Indus, 19 Ganga, and 14 Eastern stations, with the three groups defined for blocked evaluation rather than as individual hydrological subbasins. Station-day records come from CEA daily generation reports. The recorded unavailable fraction is unavailable MW divided by monitored MW. The series combines scheduled and forced unavailability. Capacity can remain technically available when low water reduces generation, and partially interrupted units can still produce energy during the day. Unmatched reports and failed capacity checks remain missing.~\cite{hydrowork,ceadaily,gem,wri}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 4.} Himalayan hydropower operating panel}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.125\linewidth} R{0.12\linewidth} R{0.18\linewidth} @{}}
+\toprule
+\textbf{Reporting period} & \textbf{Reports} & \textbf{Sites} & \textbf{Station-days} \\
+\midrule
+June--October 2020--25 & 918 & 71 & 63,328 \\
+June--October 2026 & 153 & 71 & 10,863 \\
+April--May 2026 & 61 & 71 & 4,331 \\
+1 November--22 December 2026 & 52 & 71 & 3,692 \\
+\textbf{Total} & \textbf{1,184} & \textbf{71} & \textbf{82,214} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Sites are distinct within period. Sixty-seven stations had an eligible origin in at least one of the two additional seasonal blocks.~\cite{hydrowork,ceadaily}\end{minipage}
+\end{table}
+
+The forecasting outcome is the first crossing of the severe threshold within the next seven days from an eligible origin. Eligibility requires a complete recent record, a current unavailable fraction below 90\%, and complete follow-up. Adjacent qualifying origins can refer to the same physical episode. The 312 positives among the 5,484 seasonal windows are positive forecast windows rather than distinct disasters, and stations already severely unavailable at the origin fall outside this forecast risk set. These design choices make the outcome useful for operational monitoring while limiting its value as a measure of total flood damage.~\cite{hydrowork}
+
+\subsection{What is forecastable, and what geology adds}
+
+The comparison uses outer folds that exclude the target drainage group and observations from the test year onward. Within the available historical data, the two ensemble components are selected on blocked inner-fold Brier error. A Brier score is the mean squared difference between a forecast probability and the observed binary outcome, so lower scores are better. Models can use a held-out operating station's prior outage history when available. This design does not test performance for newly commissioned facilities. The 2026 seasonal evaluation also substitutes point reanalysis for the older catchment rainfall measure, so season and weather source change together.~\cite{hydrowork,blockcv,imd,openweather}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 5.} Seven-day crossing Brier scores by evaluation period}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.135\linewidth} R{0.135\linewidth} R{0.135\linewidth} R{0.135\linewidth} @{}}
+\toprule
+\textbf{Specification} & \textbf{Monsoon} & \textbf{Spring} & \textbf{Late year} & \textbf{Pooled} \\
+\midrule
+Recurrence & 0.050363 & 0.051569 & 0.044950 & 0.048624 \\
+Station and region & 0.050246 & 0.047897 & 0.046339 & 0.047204 \\
+Earlier ensemble & 0.050184 & 0.050795 & 0.045708 & 0.048532 \\
+Upstream network & 0.050324 & 0.048989 & 0.045498 & 0.047436 \\
+Onset hazard & 0.050952 & 0.051741 & 0.043606 & 0.048122 \\
+All features & 0.051386 & 0.050591 & 0.047344 & 0.049146 \\
+Expanded ensemble & 0.050017 & 0.050871 & 0.044302 & 0.047948 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Lower is better. Pooled combines 3,044 spring and 2,440 late-year windows only. Monsoon uses 26,987 windows from 2023--25. Each column compares models on the same outcome set.~\cite{hydrowork}\end{minipage}
+\end{table}
+
+On the pooled 2026 seasonal windows, the expanded ensemble scored 0.047948 versus 0.048532 for the preceding ensemble. The reported paired 95\% intervals for expanded minus earlier include zero with both 14-day blocks [\ensuremath{-}0.001718, +0.000299] and 28-day blocks [\ensuremath{-}0.001613, +0.000234]. Only seven and four blocks, respectively, underpin these comparisons. The station-and-region benchmark had lower pooled error at 0.047204. It also beat both ensembles under window, station, and monitored-MW weighting. The expanded ensemble's slight advantage over the earlier ensemble reverses with capacity weighting. The evidence therefore supports recurrence and local operating history as useful benchmarks, with less support for a general gain from added complexity.~\cite{hydrowork}
+
+The expanded ensemble ranked risks well in these records, with ROC area 0.831 versus 0.810 for the station-and-region model. Calibration matters separately for estimating financial exposure. The expanded ensemble forecast an average 8.14\% risk against an observed 5.69\%, compared with a 6.15\% mean forecast from the simpler model. The expanded ensemble overpredicted spring crossings and underpredicted late-year crossings. A ranking can be useful for prioritising inspections while the reported probability levels remain unsuitable as direct inputs to expected-loss calculations.~\cite{hydrowork}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/hydro-calibration.png}
+\caption*{\textbf{Figure 3.} Forecast calibration in the 2026 seasonal windows. Bars compare average predicted probability with realised crossing frequency by forecast bin. The bin from above 10\% to 20\% contains 804 origins, with mean risk 14.17\% and observed risk 5.97\%. Overlapping origin windows can share the same later outage. Figure from the companion study.~\cite{hydrowork}}
+\end{figure}
+
+An annual experiment reinforces the importance of persistence. A severe sampled year followed 32 of 48 severe previous years and 26 of 234 other previous years. Prolonged repairs can create successive severe years from one disruption. For annual magnitude, persistence achieved a 9.451 percentage-point mean absolute error in the 2023--25 comparison, versus 13.742 for Extra Trees and 14.487 after adding terrain and mapped upstream lithology. The map-based lithology variables cannot substitute for rock-mass measurements at a tunnel or intake. The result also does not establish that geology lacks predictive value at a more appropriate spatial resolution.~\cite{hydrowork}
+
+The companion study matched 16 pairs of stations within drainage group and storage classification using age, capacity, and rainfall. The steeper catchment recorded a higher average severe-day share in 12 pairs, with two ties and two reversals. The mean difference was +6.76 percentage points and the median +1.47. Removing the Teesta-V--Ranganadi pair reduced the mean to +3.42. Residual imbalance and shared basins limit causal interpretation. The association describes catchment slope and all-cause unavailability. It cannot isolate the effect of a particular formation or separate fresh hazards from continuing repairs.~\cite{hydrowork,schwanghart}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/hydro-terrain.png}
+\caption*{\textbf{Figure 4.} Matched-station differences in severe-day share. Values subtract the flatter site's share from the steeper site's share. The Teesta-V--Ranganadi comparison is the largest gap and more than half the sum of the 16 differences. Figure from the companion study.~\cite{hydrowork}}
+\end{figure}
+
+\subsection{From unusable capacity to energy sales and GDP}
+
+The prediction target measures the probability of a severe day in the following week. Estimating lost energy also requires outage duration and a baseline for generation. In the companion study's historical duration sample, 451 severe spells started after a recorded lower reading and 12 were right-censored. In 66 additional starts with complete windows, the fit for capped seven-day duration had a reported mean absolute error of 1.433 days. The historical median missed by 0.773 days. Crossing back below 90\% unavailable also says little about the point at which full generation and billing resume.~\cite{hydrowork}
+
+The July 2023 flooding illustrates the size of this measurement problem. For seven tariff-matched Himalayan plants, the companion study uses 7 July as the last date for operating inputs. It approximates gross revenue exposure as the probability of a severe week times 1.359 severe days per positive week in training, rated MW, 24,000 kWh per MW-day, and the FY2022--23 composite tariff. Tariff publication dates were not reconstructed. This uses nameplate energy and leaves dispatch, partial generation, and actual settlement unmodelled. Substituting observed severe days for 8--14 July raises the scenario from \rupee 2.82 crore to \rupee 77.08 crore. The seven stations in the later parliamentary list have reported revenue losses of \rupee 111.68 crore, with some loss periods extending past 14 July. The retrospective sample and different horizons preclude a like-for-like estimate of forecast error.~\cite{hydrowork,parljuly,cerctariff}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 6.} July 2023 gross revenue exposure scenarios}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.115\linewidth} R{0.13\linewidth} R{0.13\linewidth} R{0.15\linewidth} @{}}
+\toprule
+\textbf{Station} & \textbf{INR/kWh} & \textbf{Advance} & \textbf{Days known} & \textbf{Reported} \\
+\midrule
+Koldam & 7.332 & 0.51 & 0.00 & 2.50 \\
+Nathpa Jhakri & 2.406 & 0.87 & 17.32 & 26.07 \\
+Rampur & 4.162 & 0.45 & 8.23 & 12.82 \\
+Chamera-III & 4.210 & 0.49 & 14.00 & 10.63 \\
+Chamera-II & 2.010 & 0.24 & 8.68 & 18.75 \\
+Parbati-III & 3.080 & 0.07 & 23.06 & 35.45 \\
+Baira Siul & 2.230 & 0.19 & 5.78 & 5.46 \\
+\textbf{Total} & \textbf{---} & \textbf{2.82} & \textbf{77.08} & \textbf{111.68} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Amounts in \rupee  crore except tariff. Advance uses the recurrence forecast. Days known substitutes observed severe days for 8--14 July. Reported losses cover station-specific intervals. The advance total uses unrounded inputs.~\cite{hydrowork,parljuly,cerctariff}\end{minipage}
+\end{table}
+
+A plant's gross lost sales are also a different quantity from national value added lost. Other plants can replace hydro generation, possibly at higher fuel and freight costs. If additional domestic coal-fired output fills the gap, value added shifts across plants and suppliers. If marginal fuel must be imported, the import content changes. If the gap remains and businesses curtail output, losses can arise outside the utility sector. These paths connect the two rock systems through the electricity grid. They depend on dispatch and substitution, which the hydropower observations do not identify. Neither the parliamentary revenue figures nor the scenario provides a national GDP loss estimate.~\cite{mospi,sut,cea,parljuly}
+
+\subsection{From revenue at risk to the issuer's financial exposure}
+
+NHPC's October 2023 estimate for Teesta-V put expected loss at \rupee 788 crore, comprising \rupee 297 crore of material damage and \rupee 491 crore of business loss. The May 2024 revision raised the total to \rupee 1,005.10 crore. Material damage increased by \rupee 220.02 crore while the interruption estimate fell by \rupee 2.92 crore. A subsequent December 2024 update reported \rupee 1,075.97 crore. The sequence shows why an update can change estimates of physical damage and business interruption by different amounts and in different directions.~\cite{nhpcinitial,nhpcrev,nhpcdec}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 7.} NHPC Teesta claims and receipts at 31 March 2025}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.125\linewidth} R{0.125\linewidth} R{0.125\linewidth} R{0.13\linewidth} @{}}
+\toprule
+\textbf{INR crore} & \textbf{Lodged} & \textbf{Received} & \textbf{Deductible} & \textbf{Balance} \\
+\midrule
+Material damage & 632.76 & 150.00 & 63.28 & 419.48 \\
+Business interruption & 813.57 & 250.00 & 177.66 & 385.91 \\
+\textbf{Total} & \textbf{1,446.33} & \textbf{400.00} & \textbf{240.94} & \textbf{805.39} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize \rupee  crore. Covers Teesta-V and Teesta Low Dam III and IV in the standalone accounts. Balance is lodged less cash received and deductibles. The note distinguishes this balance from book receivables.~\cite{nhpcannual}\end{minipage}
+\end{table}
+
+The 31 March 2025 standalone accounts cover Teesta-V and Teesta Low Dam III and IV together, a broader grouping than the single-station estimates. NHPC reported \rupee 1,446.33 crore of claims lodged, \rupee 400.00 crore received, \rupee 240.94 crore in deductibles, and \rupee 805.39 crore as the balance in the claims reconciliation. The annual report records \rupee 114.39 crore of the business interruption balance under contingent assets. It also reconciles the \rupee 419.48 crore material-damage claim balance to \rupee 236.68 crore of receivables recognised in the books. The economic burden also depends on when repairs and recoveries occur, and on how much cash is ultimately collected.~\cite{nhpcannual}
+
+Contractual capacity payments can change the conversion from physical outage to receipts. Under the historical CERC framework, the illustrative monthly capacity component is half of annual fixed cost times the month's fraction of the year times achieved availability divided by normative availability. Using a 30-day month, a 365-day year, and Teesta-V's historical 87\% norm, the component falls from 4.11\% to 2.36\% of annual fixed cost if achieved availability falls from 87\% to 50\%, holding other terms fixed. The calculation is an illustration under historical rules. Actual cash-flow exposure requires the applicable contract, declared availability, energy charges, regulatory treatment, repair costs, and insurance timing.~\cite{cerc19,hydrowork}
+
+\section{Transmission to India's largest listed companies}
+
+\subsection{Why the sign can differ from the GDP effect}
+
+India's GDP records domestic production in a period. Equity values reflect investors' expectations of future company cash flows after obligations. A coal shortage can constrain electricity and steel production while improving the expected price received by a miner with available tonnes. Conversely, a shutdown at the miner itself can lower saleable volumes even when coal prices rise. Regulated fuel-cost recovery, inventories, procurement contracts, import exposure, and market expectations determine where the financial effects fall. An anticipated disruption can be economically costly without creating a large price change on the date it is reported.~\cite{iea,cerc,mac}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 8.} Market-cap cohort and channels to firm value}
+\small
+\begin{tabularx}{\linewidth}{@{} R{0.06\linewidth} Y{0.18\linewidth} L @{}}
+\toprule
+\textbf{Rank} & \textbf{Company} & \textbf{Potential operating or financing channel} \\
+\midrule
+1 & Reliance Industries & Direct Gondwana coal-bed methane at Sohagpur West. Well performance, gas price, and drilling cost affect upstream cash flow. \\
+2 & HDFC Bank & Effects through borrower credit quality and industrial lending demand, subject to sector and borrower concentration. \\
+3 & Tata Consultancy Services & Potential exposure through Indian facility costs and affected industrial clients. Global client budgets and delivery economics dominate the group comparison. \\
+4 & Bharti Airtel & Electricity availability and backup fuel affect network operations. Site access and repairs can transmit disruptions locally. \\
+5 & ICICI Bank & Potential exposure through lending to power, steel, cement, logistics, and other affected borrowers. \\
+6 & State Bank of India & Project and industrial finance can transmit commissioning delays and borrower stress through drawdowns, asset quality, and recovery timing. \\
+7 & Infosys & Facility costs and client demand provide indirect channels. Its geographic sales mix limits direct exposure to Indian industrial activity. \\
+8 & Bajaj Finance & Prolonged regional disruptions can affect household and small-business incomes, credit demand, and delinquency. \\
+9 & Hindustan Unilever & Energy, packaging, freight, and supplier reliability can affect unit costs and consumer pricing decisions. \\
+10 & ITC & Fuel and freight can affect manufacturing and packaging. Exposure depends on the affected business and facility. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Ranks as of 31 March 2025. Indirect channels describe hypotheses rather than measured company-specific exposures.~\cite{nsdl,ril,airtel,infy,tcsgeo}\end{minipage}
+\end{table}
+
+The table identifies a documented direct exposure for Reliance Industries. Reliance reported about 0.8 million standard cubic metres per day of gas from the Sohagpur West coal-bed methane block in FY2024--25, compared with about 28 million at KG D6. These volumes show relative operating scale and have different ownership and commercial arrangements. For financial companies, the relevant exposures are borrower-level cash flow, portfolio concentration, and contractual protections. For IT and consumer companies, the pathways run through power and logistics costs, or through customers. As an indication of geographic diversification, Infosys reported 3.1\% of consolidated FY2024--25 revenue from India and 57.9\% from North America.~\cite{ril,dgh,infy,airtel,tcsgeo}
+
+\subsection{Direct operating comparators outside the top ten}
+
+Coal India, BSE rank 32, produced 781.06 million tonnes in FY2024--25. Grade, dispatch, saleable volume, and mining costs affect its realised margins. NTPC, rank 17, reported 45.79 million tonnes of group coal production in the same year. Captive output provides one source of fuel security. Contractual and regulatory arrangements govern when higher delivered costs can be recovered from electricity buyers.~\cite{nsdl,coaloutput,ntpc,cerc}
+
+UltraTech Cement, rank 19, has documented limestone and shale exposure at Baga--Bhalag, within a group with 183.36 million tonnes per year of domestic grey cement capacity at FY2024--25 year-end. JSW Steel, rank 29, and Tata Steel, rank 41, face direct metallurgical coal exposure through coke blend quality and sourcing costs. NHPC, rank 113, provides a Himalayan hydro comparator because construction delay, station availability, and repair affect its project cash flows. The operator tests below include Coal India, NTPC, and NHPC where the corresponding event identifies their operating exposure.~\cite{nsdl,ultramine,ultracap,jsw,tata,nhpc}
+
+\section{Event study}
+
+\subsection{Cohort, prices, and event definitions}
+
+The study uses the 31 March 2025 BSE cohort and measures returns for NSE-listed shares using daily closing-price series and the Nifty 50 price index. The retrospective cohort includes companies ranked highly at the later cutoff. Applying it to earlier events answers how these ten firms performed, with the limitations of sample selection based on a later ranking. Returns use the supplied close series, which apply historical adjustments to some firms. The index is a price index. Appendix A reports exchange cross-checks and explains the limits of the vendor adjustment history. The equal-weight portfolio averages the constituents' daily price returns before fitting the market model.~\cite{nsdl,prices,nifty}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 9.} Event anchors and primary trading windows}
+\small
+\begin{tabularx}{\linewidth}{@{} Y{0.15\linewidth} Y{0.1\linewidth} Y{0.155\linewidth} L @{}}
+\toprule
+\textbf{Event} & \textbf{Event day} & \textbf{Sessions in [\ensuremath{-}1,+1]} & \textbf{Public information} \\
+\midrule
+October coal squeeze & 11 Oct 2021 & 8, 11, 12 Oct & First session after Sunday coal stocks and supply statement. \\
+April coal and rail squeeze & 29 Apr 2022 & 28, 29 Apr, 2 May & Public reporting on rail reallocations during the shortage. \\
+Chamoli & 8 Feb 2021 & 5, 8, 9 Feb & First session after the Sunday avalanche and flood. \\
+Teesta & 5 Oct 2023 & 4, 5, 6 Oct & NHPC's morning exchange disclosure. The window includes the flood date. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Dates are NSE trading sessions. The April window crosses a weekend.~\cite{coalstmt,coalrail,ntpcdamage,nhpc}\end{minipage}
+\end{table}
+
+The coal dates capture public updates during ongoing shortages. The October statement combined information about low power-station inventories with assurances on availability. April reporting combined shortages with the rail response. Chamoli and Teesta have sharper physical start dates, although information about asset damage and insurance reached investors over time. The three-session primary window includes the preceding session to cover some timing uncertainty. For Chamoli the preceding session was before the physical shock, which makes the early move especially useful for diagnosing concurrent news.~\cite{coalstmt,coalrail,chamoli,ntpcdamage,teestascience,nhpc}
+
+\subsection{Model and inference}
+
+Separate ordinary least-squares models use 65 daily price returns per stock-event pair, from trading day \ensuremath{-}75 through \ensuremath{-}11. For each session, the predicted return equals the estimated intercept plus the estimated beta times the Nifty 50 return. Abnormal return is observed minus predicted return. Cumulative abnormal return, or CAR, sums those differences over the event window. The primary window is [\ensuremath{-}1,+1]. Forecast standard errors include estimation uncertainty and the variance of future residuals. Portfolio-level tests use the portfolio's own residual series, which reflects comovement among constituents. Tests are two-sided. Holm's procedure adjusts 40 company-level tests and, separately, four portfolio tests. Nominal forecast inference assumes that residual variance and serial dependence are stable enough for the estimation period to represent the event window. Event-induced volatility can affect these tests. The fitted portfolio incorporates historical co-movement, while its event-window covariance is unknown. Supplementary tests and margins are specified in Appendix A.~\cite{mac,holm,bmp,kolari}
+
+\subsection{Primary evidence}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 10.} Three-session cumulative abnormal returns by company}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.14\linewidth} R{0.14\linewidth} R{0.14\linewidth} R{0.14\linewidth} @{}}
+\toprule
+\textbf{Company} & \textbf{Oct 2021 coal} & \textbf{Apr 2022 coal} & \textbf{Chamoli} & \textbf{Teesta} \\
+\midrule
+Reliance Industries & +2.67 & \ensuremath{-}0.45 & +1.36 & \ensuremath{-}0.36 \\
+HDFC Bank & +0.25 & +2.05 & +0.58 & +1.24 \\
+Tata Consultancy Services & \ensuremath{-}7.37 & \ensuremath{-}0.57 & \ensuremath{-}1.46 & +2.20 \\
+Bharti Airtel & \ensuremath{-}3.08 & \ensuremath{-}1.90 & \ensuremath{-}2.22 & \ensuremath{-}0.59 \\
+ICICI Bank & \ensuremath{-}0.52 & +0.44 & \ensuremath{-}1.27 & \ensuremath{-}0.01 \\
+State Bank of India & +4.22 & \ensuremath{-}1.70 & +8.54 & \ensuremath{-}1.97 \\
+Infosys & \ensuremath{-}1.49 & \ensuremath{-}0.76 & +0.83 & +1.90 \\
+Bajaj Finance & \ensuremath{-}0.55 & \ensuremath{-}1.45 & \ensuremath{-}4.76 & +2.03 \\
+Hindustan Unilever & \ensuremath{-}0.13 & +4.31 & \ensuremath{-}1.98 & +1.33 \\
+ITC & +2.50 & +1.11 & \ensuremath{-}1.87 & +0.18 \\
+\textbf{Equal-weight portfolio} & \textbf{\ensuremath{-}0.35} & \textbf{+0.11} & \textbf{\ensuremath{-}0.22} & \textbf{+0.59} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize All figures are percentage points. TCS in October 2021 is the only firm-event result significant at 5\% after correction.~\cite{prices,nifty}\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/portfolio-event-returns.png}
+\caption*{\textbf{Figure 5.} Top-ten portfolio returns around the four events. Markers are Nifty 50-adjusted cumulative abnormal returns over [\ensuremath{-}1,+1]. Whiskers are unadjusted 95\% forecast intervals. All four cross zero.~\cite{prices,nifty,mac}}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 11.} Primary portfolio estimates and forecast uncertainty}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.1\linewidth} R{0.1\linewidth} R{0.075\linewidth} Y{0.2\linewidth} R{0.075\linewidth} @{}}
+\toprule
+\textbf{Episode} & \textbf{Raw portfolio} & \textbf{Raw Nifty 50} & \textbf{CAR (pp)} & \textbf{95\% interval (pp)} & \textbf{p} \\
+\midrule
+Oct 2021 coal & +0.91\% & +1.13\% & \ensuremath{-}0.35 & \ensuremath{-}1.38 to +0.68 & 0.499 \\
+Apr 2022 coal & +0.37\% & +0.18\% & +0.11 & \ensuremath{-}0.62 to +0.84 & 0.769 \\
+Chamoli & +1.37\% & +1.43\% & \ensuremath{-}0.22 & \ensuremath{-}1.47 to +1.02 & 0.719 \\
+Teesta & +1.14\% & +0.64\% & +0.59 & \ensuremath{-}0.19 to +1.38 & 0.137 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Raw returns are compounded. CAR sums the daily abnormal returns. P-values in this table are unadjusted.~\cite{prices,nifty}\end{minipage}
+\end{table}
+
+The portfolio's three-session abnormal returns range from \ensuremath{-}0.35 to +0.59 percentage points, with all four pointwise 95\% forecast intervals containing zero. The smallest adjusted portfolio p-value is 0.547 for Teesta. Reliance's estimated responses differed in sign across the two coal episodes. The returns alone cannot identify whether either public update changed expectations for its coal-bed methane production.~\cite{prices,nifty,ril}
+
+TCS was the only stock-event result significant at 5\% after the correction, with a three-session CAR of \ensuremath{-}7.37 pp, unadjusted p = 0.00025, and adjusted p = 0.010. It released quarterly results after the preceding Friday's close, and contemporaneous reporting linked the Monday sell-off to concerns about deal bookings. SBI's Chamoli-window gain was +8.54 pp, with a Holm-adjusted p of 0.376. Its largest gain came on Friday, after quarterly results and before the Sunday avalanche. HUL's +4.31 pp during the April coal window followed its own earnings release. These overlapping company developments limit attribution to the coal shortage or the Himalayan disruption.~\cite{tcs,tcsreaction,sbi,sbireaction,hul,hulreaction}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/company-event-returns.png}
+\caption*{\textbf{Figure 6.} Company-level returns by event. Each panel uses the same percentage-point scale and the cohort's BSE rank order. Whiskers are pointwise 95\% forecast intervals. TCS in October 2021 was the only individual result that survived Holm adjustment across all 40 tests. Its earnings release coincided with the window.~\cite{prices,nifty,tcs,tcsreaction}}
+\end{figure}
+
+\subsection{Benchmarks, timing, and placebo tests}
+
+The Nifty Next 50 contains the companies in the Nifty 100 outside the Nifty 50. Using it reduces mechanical overlap with the primary benchmark's constituents, and adding it alongside the Nifty 50 allows a second broad-market factor. It remains an Indian equity index and can share exposure to economy-wide shocks. Neither alternative produces a significant portfolio result in the primary three-session window.~\cite{nextmethod,nextdata}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 12.} Portfolio sensitivity to benchmark and window}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} @{}}
+\toprule
+\textbf{Specification} & \textbf{Oct 2021 coal} & \textbf{Apr 2022 coal} & \textbf{Chamoli} & \textbf{Teesta} \\
+\midrule
+Nifty 50, [\ensuremath{-}1,+1] & \ensuremath{-}0.35 & +0.11 & \ensuremath{-}0.22 & +0.59 \\
+Nifty Next 50, [\ensuremath{-}1,+1] & \ensuremath{-}0.06 & +0.62 & +0.65 & +1.19 \\
+Both indices, [\ensuremath{-}1,+1] & \ensuremath{-}0.35 & +0.09 & \ensuremath{-}0.35 & +0.48 \\
+50-session fit, [\ensuremath{-}1,+1] & \ensuremath{-}0.41 & +0.13 & \ensuremath{-}0.15 & +0.65 \\
+Event day only & \ensuremath{-}0.31 & +0.01 & \ensuremath{-}0.35 & +0.10 \\
+Event day and next session & \ensuremath{-}0.24 & +0.03 & \ensuremath{-}0.82 & +0.30 \\
+Five sessions, [\ensuremath{-}2,+2] & \ensuremath{-}0.91 & \ensuremath{-}0.54 & +0.47 & +1.10 \\
+Early window, [\ensuremath{-}5,\ensuremath{-}3] & +0.16 & +0.31 & \ensuremath{-}0.07 & \ensuremath{-}0.01 \\
+Delayed window, [+2,+4] & \ensuremath{-}0.22 & +0.16 & \ensuremath{-}0.29 & +0.10 \\
+Ten sessions, [0,+9] & \ensuremath{-}0.85 & \ensuremath{-}0.03 & \ensuremath{-}1.53 & \ensuremath{-}0.32 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize All figures are percentage points. Session 0 is the event anchor.~\cite{prices,nifty,nextdata}\end{minipage}
+\end{table}
+
+Teesta's largest positive portfolio result was +1.10 pp over five sessions, with unadjusted p = 0.039 and Holm-adjusted p = 0.157 across the four five-session tests. The estimated return was \ensuremath{-}0.32 pp over ten sessions. Recentring the Teesta window on 4 October gives +0.75 pp with p = 0.064. Recentring the October 2021 coal window on 5 October gives +0.14 pp with p = 0.786. None of the eight pre-event and delayed-reaction tests was significant after adjustment. The April ten-session window includes the RBI's off-cycle 40 basis point repo-rate increase on 4 May, which complicates interpretation of long-window estimates.~\cite{prices,nifty,earlycoal,nhpc,rbi}
+
+For each event, 63 overlapping three-session placebo blocks were held out in turn from the 65-session estimation period. The model was fitted to the other 62 sessions and used to predict the held-out returns. Comparing the event with these historical out-of-fit residuals gives a check on the magnitude of the portfolio response. Using identical held-out blocks across firms gives a second check on the breadth of the response. Overlapping blocks make these tail shares descriptive.~\cite{prices,nifty,mac}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 13.} Historical placebo comparisons}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.14\linewidth} R{0.21\linewidth} R{0.215\linewidth} @{}}
+\toprule
+\textbf{Episode} & \textbf{Positive CAR} & \textbf{Portfolio tail share} & \textbf{Breadth tail share} \\
+\midrule
+Oct 2021 coal & 4 of 10 & 0.484 & 0.719 \\
+Apr 2022 coal & 4 of 10 & 0.766 & 0.672 \\
+Chamoli & 4 of 10 & 0.766 & 0.750 \\
+Teesta & 6 of 10 & 0.203 & 0.781 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Both tail shares use a one-count adjustment. The breadth test uses distance from five positive stocks.\end{minipage}
+\end{table}
+
+\subsection{Company dependence, sector peers, and direct operators}
+
+I re-estimated each event portfolio after dropping each constituent in turn. The ranges in Table 14 show how much the estimates depend on single companies. The three in-sample banks were HDFC Bank, ICICI Bank, and SBI. Their outside peers were Axis Bank, Kotak Mahindra Bank, and IndusInd Bank. The two in-sample IT companies were TCS and Infosys. Their peers were HCLTech, Wipro, and Tech Mahindra. The sector regressions include the Nifty 50 and the corresponding equal-weight outside peer basket. None of the eight sector-by-event tests survives the Holm correction.~\cite{prices,nifty}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 14.} Constituent and peer-adjusted sector sensitivity}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.23\linewidth} R{0.135\linewidth} R{0.135\linewidth} @{}}
+\toprule
+\textbf{Episode} & \textbf{Leave-one-out range} & \textbf{IT CAR} & \textbf{Bank CAR} \\
+\midrule
+Oct 2021 coal & \ensuremath{-}0.86 to +0.43 & \ensuremath{-}3.24 & +1.09 \\
+Apr 2022 coal & \ensuremath{-}0.36 to +0.33 & +0.46 & +0.27 \\
+Chamoli & \ensuremath{-}1.20 to +0.28 & +0.07 & +3.45 \\
+Teesta & +0.42 to +0.88 & +2.68 & \ensuremath{-}0.03 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize All returns are percentage points. The two peer-adjusted sector portfolios are subsets of the top ten.~\cite{prices,nifty}\end{minipage}
+\end{table}
+
+Excluding TCS changes the October 2021 estimate from \ensuremath{-}0.35 to +0.43 pp. TCS still has a \ensuremath{-}6.40 pp CAR after the IT-peer control. Excluding SBI gives a \ensuremath{-}1.20 pp Chamoli estimate with unadjusted p = 0.047. This result does not survive correction across all 40 leave-one-out comparisons. Excluding HUL changes the April estimate from +0.11 to \ensuremath{-}0.36 pp. Concurrent earnings account for plausible competing explanations in all three cases.~\cite{prices,tcsreaction,sbireaction,hulreaction}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 15.} Direct-operator abnormal returns and paired spreads}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} @{}}
+\toprule
+\textbf{Operator and episode} & \textbf{Event-day AR} & \textbf{Three-day CAR} & \textbf{Spread CAR} & \textbf{Spread p} \\
+\midrule
+Coal India, Oct 2021 coal & +4.53 & +0.29 & +0.64 & 0.828 \\
+Coal India, Apr 2022 coal & \ensuremath{-}4.00 & \ensuremath{-}1.00 & \ensuremath{-}1.11 & 0.834 \\
+NTPC, Chamoli & \ensuremath{-}0.37 & \ensuremath{-}0.39 & \ensuremath{-}0.17 & 0.959 \\
+NHPC, Teesta & \ensuremath{-}1.21 & \ensuremath{-}1.29 & \ensuremath{-}1.88 & 0.628 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Returns are percentage points. Spread is operator return minus top-ten return, fitted to the Nifty 50. P-values shown are unadjusted.~\cite{prices,nhpcprices,nifty}\end{minipage}
+\end{table}
+
+Using the main three-session specification, the operator-minus-portfolio model adjusts the daily return difference for its own exposure to the Nifty 50. It captures the volatility of the spread, including the operator's comovement with the portfolio. No spread test is significant at 5\%, even before adjusting across the four operator comparisons. Coal India's two event-day estimates were large in opposite directions and smaller over the three-session windows. Substituting exchange closes in those windows while retaining the fitted models changes Coal India's CARs by \ensuremath{-}0.14 pp and \ensuremath{-}0.03 pp, respectively. NHPC underperformed the top-ten basket after Teesta, but its spread estimate was small relative to its historical volatility. NHPC reported insurance for assets and lost profits at the operating station, and NTPC reported that the Tapovan damage was immaterial at group scale. The physical events were real even though short-run equity estimates for the operators are imprecise.~\cite{prices,bhav,nhpcprices,nhpc,ntpcdamage}
+
+\subsection{Equivalence and interpretation}
+
+To distinguish an imprecise zero test from evidence of a small move, I used two one-sided tests with an illustrative equivalence margin of \ensuremath{\pm}1 pp for the three-session portfolio CAR. Only the April coal episode passes, with adjusted p = 0.035 across the four tests. None passes at \ensuremath{\pm}0.5 pp. The two coal CARs average \ensuremath{-}0.12 pp and the two Himalayan CARs average +0.18 pp. The difference of +0.31 pp has an exploratory two-sided label-permutation p of 0.667 across six possible category assignments. With two episodes per type and no random allocation of events, this comparison has limited inferential value.~\cite{prices,nifty,equiv}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 16.} Equivalence tests at a margin of \ensuremath{\pm}1 pp}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.23\linewidth} R{0.15\linewidth} R{0.14\linewidth} @{}}
+\toprule
+\textbf{Episode} & \textbf{90\% interval (pp)} & \textbf{Adjusted p} & \textbf{Within margin} \\
+\midrule
+Oct 2021 coal & \ensuremath{-}1.21 to +0.51 & 0.320 & No \\
+Apr 2022 coal & \ensuremath{-}0.50 to +0.72 & 0.035 & Yes \\
+Chamoli & \ensuremath{-}1.26 to +0.81 & 0.320 & No \\
+Teesta & \ensuremath{-}0.06 to +1.25 & 0.320 & No \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize The confidence intervals are unadjusted. Holm adjustment applies across the four equivalence tests.~\cite{equiv}\end{minipage}
+\end{table}
+
+The benchmarks can absorb movement common to the Indian market. The fixed cohort is selected after the events, so the estimates describe these companies and may differ from results for the ten largest firms on each event date, and the individual models do not directly measure supply-chain or lending exposures. The portfolio tests can also miss responses spread across multiple information dates. These limits matter most for gradual coal news, sector-specific effects, and attempts to infer whether GDP mediated a stock-price change. Section 6.7 examines how issuer returns vary with the event date when physical onset and exchange disclosure are separated. What the study establishes is the magnitude and uncertainty of relative price responses for the chosen cohort and windows.
+
+\subsection{Issuer timing in the companion hydro study}
+
+The top-ten experiment tests whether the largest companies repriced unusually across predefined windows. The hydropower companion study asks a narrower question about the directly exposed issuer and the date on which the return window begins. The companion study reports adjusted issuer close prices, the Nifty 50 price index, a 220-session estimation period [\ensuremath{-}250,\ensuremath{-}31], and a two-session outcome beginning on the selected anchor. Each clock refits the expected-return model. The matched sample has five NHPC incidents and one NTPC incident and includes operating projects, a tunnel incident, and a construction event. It is a separate descriptive study with a different sample, price series, and return window.~\cite{hydrowork,mac,nsearch}
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 17.} Two-session issuer CARs under three event clocks}
+\small
+\begin{tabularx}{\linewidth}{@{} L Y{0.21\linewidth} R{0.12\linewidth} R{0.12\linewidth} R{0.13\linewidth} @{}}
+\toprule
+\textbf{Incident} & \textbf{NSE release (IST)} & \textbf{Onset} & \textbf{Release} & \textbf{Next} \\
+\midrule
+Sewa tunnel & 30 Sep 2020 15:10 & \ensuremath{-}0.103 & \ensuremath{-}1.865 & \ensuremath{-}0.255 \\
+Tapovan & 8 Feb 2021 10:52 & \ensuremath{-}0.289 & \ensuremath{-}0.289 & \ensuremath{-}0.319 \\
+Subansiri & 27 Sep 2022 16:17 & \ensuremath{-}4.010 & \ensuremath{-}1.204 & \ensuremath{-}1.204 \\
+Teesta flood & 5 Oct 2023 10:31 & \ensuremath{-}0.511 & \ensuremath{-}1.225 & \ensuremath{-}2.145 \\
+Teesta slide & 20 Aug 2024 17:28 & \ensuremath{-}2.010 & \ensuremath{-}0.009 & \ensuremath{-}0.009 \\
+Parbati & 5 Jul 2025 08:52 & \ensuremath{-}2.143 & 3.313 & 3.313 \\
+\textbf{Mean} & \textbf{Six events} & \textbf{\ensuremath{-}1.511} & \textbf{\ensuremath{-}0.213} & \textbf{\ensuremath{-}0.103} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize CARs in percent. Times are NSE dissemination in IST, rounded to the minute. Onset starts on or after the incident. Release uses the same tradable day for pre-close news, otherwise the next session. Next waits for the first trading date strictly after dissemination. Each clock refits the model.~\cite{hydrowork,nsearch}\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/issuer-return-clocks.png}
+\caption*{\textbf{Figure 7.} Issuer returns at physical onset and after exchange disclosure. Lines join two point estimates for the same incident. See Table 17 for the dissemination-day clock. Figure from the companion study.~\cite{hydrowork,nsearch}}
+\end{figure}
+
+The six matched incidents average \ensuremath{-}1.51\% at physical onset, \ensuremath{-}0.21\% around dissemination, and \ensuremath{-}0.10\% from the following trading date. The last mean ranges from \ensuremath{-}0.79\% to +0.31\% when one incident is omitted. Two other events contribute only to the wider eight-event onset sample, whose reported mean is \ensuremath{-}1.27\%. The matched series shows timing sensitivity. Teesta's following-date CAR is more negative than its physical-onset CAR. For Parbati, the 5 July 2025 clarification followed the June flood and contained information about restoration. Changing the clock can therefore change the information being measured as well as the trading date. Same-day returns may include movement before a release, while shifting to the following date can miss an immediate response.~\cite{hydrowork,parbatifiling}
+
+Tapovan and the 2023 Teesta event appear in both market studies. Their estimates are overlapping analyses with different horizons and Nifty 50 market models fitted over different estimation windows. They cannot be pooled as independent observations. In both analyses the prices can incorporate unrelated news, market expectations of insurance, and beliefs about repair or commissioning. The issuer study adds evidence about the timing of financial disclosure. It does not establish an average disaster premium or a causal effect of rock composition on the price of a listed company.~\cite{hydrowork,mac,nhpc,ntpcdamage}
+
+\section{Conclusion}
+
+The geological contrast determines the initial form of economic exposure. Peninsular Gondwana basins concentrate commercial coal seams, making seam grade, washability, mine access, and transport central to reliable thermal power and steel supply. The Himalayan belts contain varied rocks and geological structures. Their productive contribution in this comparison comes through selected carbonates and the relief, rivers, and engineered works that allow hydroelectric generation. Their operating vulnerability depends on specific catchments, connected assets, and the condition of project sites.~\cite{coal,cea,ibm,hydro,yin,schwanghart}
+
+The hydropower evidence shows where the links weaken. Recent and persistent unavailability is measurable, but a seven-day probability of crossing a threshold contains too little information to infer output, lost sales, or the amount ultimately borne by the issuer. The July comparison reflects mismatched windows and a simplifying energy valuation. The Teesta disclosures then show a separate accounting sequence: estimates change, claims are lodged, deductibles apply, some amounts enter the books, and cash receipts can lag. At the national level, replacement power and the origin of its fuel determine how plant-level interruptions translate into lost Indian value added.~\cite{hydrowork,parljuly,nhpcannual,sut}
+
+The market evidence provides two complementary checks. The four-event top-ten study gives no consistent common abnormal return, and its clearest individual move coincides with company earnings. The six-event issuer analysis shows that the measured return depends on whether the clock starts at physical onset, exchange dissemination, or the next trading date. Two events appear in both samples. The combined analysis supports project- and contract-level exposure measurement. It does not assign a causal GDP percentage or a uniform equity premium to either geological setting.~\cite{prices,hydrowork,tcsreaction,nhpc,ntpcdamage}
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.25em}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{hydrowork} Ansari, Muhammad Omar. \textit{Outage Risk and Financial Exposure in Himalayan Hydropower}. Author-supplied working paper, 24 December 2026. Sections 2--13 and appendices A--D. The manuscript is the source for reported hydro model results and the two-session issuer series.
+\bibitem{airtel} Bharti Airtel Limited. \textit{Integrated Report and Annual Financial Statements 2024--25}. Energy and backup fuel use, p. 215. \url{https://assets.airtel.in/static-assets/cms/investor/docs/annual_results_2024_25/Integrated_Report_and_Annual_Financial_Statements_Single_Page_view.pdf#page=215}.
+\bibitem{bmp} Boehmer, Ekkehart, Jim Musumeci, and Annette B. Poulsen. \textit{Event-Study Methodology under Conditions of Event-Induced Variance}. Journal of Financial Economics 30 (1991), 253--272. \url{https://doi.org/10.1016/0304-405X(91)90032-F}.
+\bibitem{cea} Central Electricity Authority. \textit{Annual Report 2024--25, Chapter 10 and Annexure I}. Coal-fired generation in Chapter 10 (PDF p. 141). Grid generation denominator and domestic large hydro in Annexure I (PDF p. 35). \url{https://www.cea.nic.in/api/dashboardReports/download-pdf/en/048dc197-4e3d-43db-9465-ecf6940c9ae1#page=141}. Supplementary source: \url{https://www.cea.nic.in/api/dashboardReports/download-pdf/en/ba510df0-1641-4ef8-94aa-ad258696f963#page=35}.
+\bibitem{hydro} Central Electricity Authority. \textit{Annual Report 2024--25, Chapter 5}. \S{}5.1 and basin totals (PDF p. 83). \url{https://www.cea.nic.in/api/dashboardReports/view-pdf/en/01c65775-c80e-4094-b188-2313565084a1#page=83}.
+\bibitem{ceadaily} Central Electricity Authority. \textit{Daily Generation Reports, National Power Portal}. Government reporting portal, subreports 2 and 7. Daily station generation and hydro unit outages. \url{https://cea.nic.in/reports/external/daily-generation}.
+\bibitem{cercsutlej} Central Electricity Regulatory Commission. \textit{Petition No. 106/MP/2023, Nathpa Jhakri and Rampur}. Proceeding on scheduled generation and force majeure. Petition listing and order. \url{https://cercind.gov.in/recent_rops2023.html}. Supplementary source: \url{https://cercind.gov.in/2024/orders/106-MP-2023.pdf#page=6}.
+\bibitem{cerctariff} Central Electricity Regulatory Commission. \textit{Report on Short-Term Power Market in India, 2022--23}. Chapter IV, table 39. Composite tariffs for central generating stations. \url{https://cercind.gov.in/2023/market_monitoring/Annual-2022-23/Chapter-IV/AR-22-23_Chapter-IV.pdf#page=7}.
+\bibitem{cerc19} Central Electricity Regulatory Commission. \textit{Terms and Conditions of Tariff Regulations, 2019}. Regulation 44(2)--(3) (PDF pp. 92--93) and regulation 50 normative hydro availability table (PDF p. 113). \url{https://www.cercind.gov.in/2019/regulation/Tariff%20Regulations-2019.pdf#page=92}. Supplementary source: \url{https://www.cercind.gov.in/2019/regulation/Tariff%20Regulations-2019.pdf#page=113}.
+\bibitem{cerc} Central Electricity Regulatory Commission. \textit{Terms and Conditions of Tariff Regulations, 2024}. Thermal energy charges and fuel treatment. \url{https://cercind.gov.in/regulations/notification-2024.pdf}.
+\bibitem{coal} Coal Controller's Organisation. \textit{Coal Directory of India 2024--25}. Chapters 2 and 3. Geological inventory and raw-coal production. \url{https://www.coalcontroller.gov.in/files/annual_coal_directories_document/cd_2024-25_28-11-2025.pdf#page=44}.
+\bibitem{coaloutput} Coal Controller's Organisation. \textit{Coal Directory of India 2024--25, Table 3.7}. Monthly coal production by company and producer category. \url{https://coal.gov.in/sites/default/files/2026-03/chap2-180326.pdf#page=7}.
+\bibitem{wash} Coal Controller's Organisation. \textit{Coal Washeries}. Washery outputs, thermal-coal handling, and operational implications of ash. \url{https://www.coalcontroller.gov.in/coal-washeries-0}.
+\bibitem{grading} Coal Controller's Organisation. \textit{Grading of Coking and Non-Coking Coal}. Gross calorific value and ash criteria. \url{https://www.coalcontroller.gov.in/files/guidelines-acts-documents/grading-of-coking-coal.pdf}.
+\bibitem{dgh} Directorate General of Hydrocarbons. \textit{India Hydrocarbon Exploration and Production Activities, 2013--14}. Coal-bed methane block register, PDF p. 101. Sohagpur West licence and operator. See also the Ministry of Petroleum and Natural Gas's parliamentary reply of 18 March 2020. \url{https://www.ndrdgh.gov.in/NDR/pdf/2013-14.pdf#page=101}. Supplementary source: \url{https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=200374}.
+\bibitem{nhpcprices} EquityPandit. \textit{NHPC Historical Daily Prices}. Closing-price series for the 2023 Teesta estimation and event windows. \url{https://www.equitypandit.com/historical-data/NHPC}.
+\bibitem{inventory} Geological Survey of India. \textit{National Inventory for Coal and Lignite 2025}. Coal inventory as of 1 April 2025, definitions, and depth criteria. \url{https://www.cmpdi.co.in/sites/default/files/2025-10/National%20Inventory%20for%20Coal%20and%20lignite_2025.pdf}.
+\bibitem{raniganj} Ghosh, Sekhar Chandra. \textit{The Raniganj Coal Basin: An Example of an Indian Gondwana Rift}. Sedimentary Geology 147 (2002), 155--176. \url{https://doi.org/10.1016/S0037-0738(01)00195-6}.
+\bibitem{gem} Global Energy Monitor. \textit{Global Hydropower Tracker}. Capacity, technology, status, location, and ownership records for hydropower stations. \url{https://globalenergymonitor.org/projects/global-hydropower-tracker/}.
+\bibitem{sbireaction} Goodreturns. \textit{SBI Rallies after December Quarter Results}. 5 February 2021. Contemporaneous trading and earnings coverage. \url{https://www.goodreturns.in/news/sbi-jumps-15-to-record-high-brokerages-raise-target-price-after-better-q3-results-1201799.html}.
+\bibitem{darjeeling} Government of West Bengal. \textit{Darjeeling District Survey Report}. Geology section and table 6.1. Gondwana outcrops within the Himalayan thrust belt. \url{https://cdn.s3waas.gov.in/s322fb0cee7e1f3bde58293de743871417/uploads/2025/03/2025030561.pdf#page=9}.
+\bibitem{damodar} Gupta, Abir. \textit{Early Permian Palaeoenvironment in Damodar Valley Coalfields, India: An Overview}. Gondwana Research 2 (1999), 149--165. \url{https://doi.org/10.1016/S1342-937X(05)70140-4}.
+\bibitem{nifty} Hareesh Kesavan, data compilation. \textit{Nifty 50 Annual Historical Price Files}. Daily closing files for 2020--2023. Cross-reference the NSE Indices historical price portal. \url{https://github.com/Hareeshkesavan/Stock-Market-Dataset}. Supplementary source: \url{https://www.niftyindices.com/reports/historical-data}.
+\bibitem{hul} Hindustan Unilever Limited. \textit{Results for the Quarter and Year Ended 31 March 2022}. 27 April 2022. Exchange filing and results release, p. 20. \url{https://www.hul.co.in/files/86829091-86da-4949-858b-6c1d5bb0ae36/mq---fy-2022-sebi-filied-report.pdf#page=20}.
+\bibitem{holm} Holm, Sture. \textit{A Simple Sequentially Rejective Multiple Test Procedure}. Scandinavian Journal of Statistics 6 (1979), 65--70. \url{https://www.jstor.org/stable/4615733}.
+\bibitem{hydrosheds} HydroSHEDS. \textit{Core Hydrographic Data Products}. Version 1 flow direction and accumulation grids, including 30 arc-second products. \url{https://www.hydrosheds.org/hydrosheds-core-downloads}.
+\bibitem{imd} India Meteorological Department. \textit{High Spatial Resolution Daily Gridded Rainfall Data}. Daily rainfall at 0.25\ensuremath{^{\circ}} grid resolution. \url{https://imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html}.
+\bibitem{ibm} Indian Bureau of Mines. \textit{Statistical Summary for Important Minerals, December 2024}. Limestone, table 1. National and Himachal Pradesh output in FY2023--24. \url{https://ibm.gov.in/writereaddata/files/1734335648675fdca0b79dcBrief_summary_of_Minerals_Dec_24.pdf#page=9}.
+\bibitem{infy} Infosys Limited. \textit{Integrated Annual Report 2024--25}. Board's report, consolidated revenue by geography (PDF p. 32). \url{https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-25.pdf#page=32}.
+\bibitem{iea} International Energy Agency. \textit{Coal 2021}. India's coal shortage, p. 40. Demand, mine weather, imports, logistics, and inventory. \url{https://iea.blob.core.windows.net/assets/f1d724d4-a753-4336-9f6e-64679fa23bbf/Coal2021.pdf#page=40}.
+\bibitem{jsw} JSW Steel Limited. \textit{Integrated Report 2024--25, Optimising Raw Material Sourcing}. Domestic raw coal washery yield and Australian hard coking coal sourcing. \url{https://www.jswsteel.in/annual-report/jsw-steel-annual-report-2024-25/optimise.html}.
+\bibitem{prices} Kaldhen Lepcha, data compilation. \textit{Historical NSE Equity Prices, Assignment 2}. Upstox-sourced daily closing series. CSV files named by ticker, 1 October 2020--30 September 2025. \url{https://github.com/Kaldhen-Lepcha/Historical-Data/tree/main/Assignment-2}.
+\bibitem{kolari} Kolari, James W., and Seppo Pynn\"onen. \textit{Event Study Testing with Cross-Sectional Correlation of Abnormal Returns}. Review of Financial Studies 23 (2010), 3996--4025. \url{https://doi.org/10.1093/rfs/hhq072}.
+\bibitem{equiv} Lakens, Dani\"el. \textit{Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses}. Social Psychological and Personality Science 8 (2017), 355--362. \url{https://doi.org/10.1177/1948550617697177}.
+\bibitem{mac} MacKinlay, A. Craig. \textit{Event Studies in Economics and Finance}. Journal of Economic Literature 35 (1997), 13--39. \S{}4 for the market model and abnormal-return variance. \url{https://www.jstor.org/stable/2729691}. Supplementary source: \url{https://www.bu.edu/econ/files/2011/01/MacKinlay-1996-Event-Studies-in-Economics-and-Finance.pdf}.
+\bibitem{kumaun} Mandal, Subhadip, Delores M. Robinson, Matthew J. Kohn, Subodha Khanal, and Oindrila Das. \textit{Examining the Tectono-Stratigraphic Architecture, Structural Geometry, and Kinematic Evolution of the Himalayan Fold-Thrust Belt, Kumaun, Northwest India}. Lithosphere 11 (2019), 414--435. \url{https://doi.org/10.1130/L1050.1}.
+\bibitem{imports} Ministry of Coal. \textit{Production and Supplies}. Coal imports by year and type. FY2024--25 column. \url{https://coal.gov.in/major-statistics/production-and-supplies}.
+\bibitem{coalstmt} Ministry of Coal. \textit{Statement on Availability of Coal for Power Plants}. 10 October 2021. Power-station stocks and reassurances about supply. \url{https://www.pib.gov.in/PressReleasePage.aspx?PRID=1762660&lang=2&reg=48}.
+\bibitem{coalprod} Ministry of Coal. \textit{Year-End Review and Coal Production Statistics}. FY2024--25 all-India raw coal and domestic raw coking-coal production. \url{https://coal.gov.in/sites/default/files/2026-01/Pib-120126.pdf#page=12}.
+\bibitem{parljuly} Ministry of Power, Government of India. \textit{Impact of Heavy Rains on Hydro Power Plants}. Lok Sabha starred question 217, 3 August 2023, annex I. Plant shutdown intervals and reported revenue loss. \url{https://sansad.in/getFile/loksabhaquestions/annex/1712/AS217.pdf?source=pqals#page=3}.
+\bibitem{revision} Ministry of Statistics and Programme Implementation. \textit{National Accounts Statistics 2026 Publication}. Press release, 31 August 2026, p. 2. Revision to FY2024--25 nominal GDP. \url{https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9748_20260831_15530601.pdf}.
+\bibitem{mospi} Ministry of Statistics and Programme Implementation. \textit{New Series of GDP Estimates with Base Year 2022--23}. 27 February 2026. FY2024--25 nominal GDP and GVA at basic prices, statements 4A and 2.2. \url{https://www.mospi.gov.in/uploads/latestreleasesfiles/1772189988424-Press%20Note%20on%20New%20Series%20of%20GDP%20Estimates%20with%20Base%20Year%202022-23_27022026.pdf}.
+\bibitem{sut} Ministry of Statistics and Programme Implementation. \textit{Note on Supply and Use Tables, 2022--23 and 2023--24}. Domestic production, imports, valuation, and intermediate use. \url{https://www.mospi.gov.in/uploads/publications_reports/publications_reports1788173257610_f0d5f86d-0465-410e-85e8-f1c271803f26_Note_Supply_Use_Tables_2022-23%2C2023-24_%281%29.pdf}.
+\bibitem{earlycoal} Moneycontrol. \textit{Cheap Valuations, Energy Shortage Fuel Rally in Power and Energy Stocks}. October 2021 coverage of the 5 October market reaction. \url{https://www.moneycontrol.com/news/business/stocks/cheap-valuations-energy-shortage-fuel-rally-in-power-energy-stocks-7548021.html}.
+\bibitem{nsdl} National Securities Depository Limited. \textit{Top 500 Companies Based on BSE Market Capitalization as of March 31, 2025}. Issuer Interface Circular annex, June 2025. Sample and comparison-company ranks. \url{https://nsdl.com/nsdl/circulars/21_R.2_Annexure_A_June_2025.pdf}.
+\bibitem{demerger} National Stock Exchange of India. \textit{Call Auction Session for Reliance Industries Limited}. NSE/CMTR/57524, 12 July 2023. Special pre-open session on 20 July 2023. \url{https://archives.nseindia.com/content/circulars/CMTR57524.pdf}. Supplementary source: \url{https://www.bseindia.com/xml-data/corpfiling/AttachHis/7f1cb8ec-2ca6-4b3a-a55d-841bd041e0ad.pdf}.
+\bibitem{nsearch} National Stock Exchange of India. \textit{Corporate Filings and Announcements}. Archive of issuer filings and timestamps used in the hydropower working paper. \url{https://www.nseindia.com/companies-listing/corporate-filings-announcements}.
+\bibitem{bhav} National Stock Exchange of India. \textit{Daily Market Reports and Index Close Archives}. Bhavcopy and index closing values for 16 trading dates. The supplement lists each source file. \url{https://www.nseindia.com/all-reports}.
+\bibitem{nhpcdec} NDTV Profit. \textit{NHPC Revises Sikkim Flash Flood Loss at Teesta-V}. 26 December 2024. Reports the exchange disclosure of the \rupee 1,075.97 crore revision. \url{https://www.ndtvprofit.com/business/nhpc-sikkim-flash-flood-revised-loss-teesta-v-rs-1076-crore-9933303}.
+\bibitem{nhpcannual} NHPC Limited. \textit{Annual Report 2024--25, Standalone Financial Statements}. PDF p. 450. Teesta claims, contingent assets, and material-damage receivable reconciliation. \url{https://www.nhpcindia.com/assests/pzi_public/gallery/17555823200hi.pdf#page=450}.
+\bibitem{parbatifiling} NHPC Limited. \textit{Clarification on Flash Floods in Himachal Pradesh}. Exchange filing, 5 July 2025. Parbati-III disruption and status update. \url{https://nsearchives.nseindia.com/corporate/NHPC_05072025085211_clarification_flashflood_himachal__1_.pdf}.
+\bibitem{nhpcinitial} NHPC Limited. \textit{Initial Estimate of Loss at Teesta-V Power Station}. Exchange filing, 13 October 2023. \rupee 788 crore total expected loss and components. \url{https://nsearchives.nseindia.com/corporate/NHPC_13102023215719_STX_1.pdf}.
+\bibitem{parbati} NHPC Limited. \textit{Parbati-II Power Station}. Installed capacity, commercial operation dates, and design energy. \url{https://www.nhpcindia.com/welcome/project_detail/2/welcome/welcome.html}.
+\bibitem{nhpc} NHPC Limited. \textit{Power Station and Project Affected by the Teesta Basin Flash Flood}. Exchange disclosure, 5 October 2023, signed 10:10 IST. Shutdown, damage, and insurance. \url{https://www.nhpcindia.com/assests/pzi_public/gallery/16965103490hi.pdf}.
+\bibitem{nhpcrev} NHPC Limited. \textit{Update on Teesta-V Power Station}. Exchange filing, May 2024, annex I. Revision of loss estimate to \rupee 1,005.10 crore. \url{https://www.nhpcindia.com/assests/pzi_public/gallery/17163802010hi.pdf#page=2}.
+\bibitem{nextmethod} NSE Indices Limited. \textit{Nifty Next 50, Index Definition}. Nifty 100 companies outside the Nifty 50. \url{https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-NEXT-50}.
+\bibitem{ntpcdamage} NTPC Limited. \textit{Damage to Tapovan Vishnugad Hydropower Project}. Exchange disclosure, 8 February 2021. The project's capacity, construction status, and group materiality. \url{https://ntpc.co.in/sites/default/files/announcement/2026/2026-01/08.02.2021_Damage%20to%20under%20Construction%20Power%20Project%20at%20Tapovan%20Vishnugad%20%28520%20MW%29%20due%20to%20Natural%20Calamity.pdf}.
+\bibitem{ntpc} NTPC Limited. \textit{Integrated Annual Report 2024--25}. Coal mining and group production, printed p. 66. \url{https://ntpc.co.in/sites/default/files/compliances-reports/49th%20Integrated%20Annual%20Report%20of%20NTPC%202024-25.pdf#page=35}.
+\bibitem{openweather} Open-Meteo. \textit{Historical Weather and Flood API Documentation}. Point reanalysis and modelled river discharge used by the hydropower working paper. \url{https://open-meteo.com/en/docs/historical-weather-api}. Supplementary source: \url{https://open-meteo.com/en/docs/flood-api}.
+\bibitem{ril} Reliance Industries Limited. \textit{Integrated Annual Report 2024--25, Oil and Gas}. Sohagpur West coal-bed methane and KG D6 output. \url{https://www.ril.com/ar2024-25/oil-and-gas.html}.
+\bibitem{rbi} Reserve Bank of India. \textit{Monetary Policy Statement, 4 May 2022}. Off-cycle 40 basis point increase in the policy repo rate. \url{https://rbi.org.in/commonman/english/Scripts/PressReleases.aspx?Id=3356}.
+\bibitem{coalrail} Reuters. \textit{India Halts Passenger Trains to Free Up Track to Move Coal}. 29 April 2022, republished by Al Jazeera. \url{https://www.aljazeera.com/amp/news/2022/4/29/india-halts-passenger-trains-to-free-up-track-to-move-coal}.
+\bibitem{hulreaction} Reuters. \textit{Indian Shares Rise as HUL Results Power Consumer Stocks}. 28 April 2022, republished by Business Recorder. \url{https://www.brecorder.com/news/40170077/indian-shares-rise-as-hul-results-power-consumer-stocks}.
+\bibitem{tcsreaction} Reuters. \textit{India's TCS Slumps on Fears of Large Deals Drying Up}. 11 October 2021, republished by MarketScreener. \url{https://www.marketscreener.com/quote/stock/HCL-TECHNOLOGIES-LIMITED-9058931/news/HCL-Technologies-India-s-TCS-slumps-7-on-fears-large-deals-drying-up-36648674/}.
+\bibitem{blockcv} Roberts, David R., and coauthors. \textit{Cross-Validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure}. Ecography 40 (2017), 913--929. \url{https://doi.org/10.1111/ecog.02881}.
+\bibitem{teestascience} Sattar, Ashim, and coauthors. \textit{The Sikkim Flood of October 2023: Drivers, Causes, and Impacts of a Multihazard Cascade}. Science 387 (2025), eads2659. \url{https://doi.org/10.1126/science.ads2659}. Supplementary source: \url{https://eprints.whiterose.ac.uk/id/eprint/224098/}.
+\bibitem{schwanghart} Schwanghart, Wolfgang, Marie Ryan, and Oliver Korup. \textit{Topographic and Seismic Constraints on the Vulnerability of Himalayan Hydropower}. Geophysical Research Letters 45 (2018), 8985--8992. \url{https://doi.org/10.1029/2018GL079173}.
+\bibitem{godavari} Sengupta, Supriya. \textit{Gondwana Sedimentation in the Pranhita--Godavari Valley: A Review}. Journal of Asian Earth Sciences 21 (2003), 633--642. \url{https://doi.org/10.1016/S1367-9120(02)00052-4}.
+\bibitem{chamoli} Shugar, D. H., and coauthors. \textit{A Massive Rock and Ice Avalanche Caused the 2021 Disaster at Chamoli, Indian Himalaya}. Science 373 (2021), 300--306. \url{https://doi.org/10.1126/science.abh4455}.
+\bibitem{sjvn} SJVN Limited. \textit{Rampur Hydro Power Station}. Project description and operational linkage to Nathpa Jhakri via upstream tailrace water. \url{https://sjvn.nic.in/en/rampur-hps}.
+\bibitem{leuco} Srivastava, Tanya, Nigel Harris, Catherine Mottram, Kumar Batuk Joshi, and Nishchal Wanjari. \textit{From Source to Emplacement: The Origin of Leucogranites from the Sikkim--Darjeeling Himalayas, India}. Geoscience Frontiers 15 (2024), art. 101733. Abstract and \S{}5.1 for whole-rock chemistry. \url{https://doi.org/10.1016/j.gsf.2023.101733}.
+\bibitem{sbi} State Bank of India. \textit{Financial Results for the Quarter Ended 31 December 2020}. Exchange filing, 4 February 2021. NSE dissemination at 14:01 IST. \url{https://nsearchives.nseindia.com/corporate/SBIN_04022021140128_SEANN.pdf}.
+\bibitem{nextdata} Swechcha Mishra, data compilation. \textit{Nifty Next 50 Historical Prices}. Daily closing series used for the alternative benchmark. \url{https://github.com/SwechchaMishra/NIFTYindices/blob/main/NIFTY%20NEXT%2050.csv}.
+\bibitem{tcsgeo} Tata Consultancy Services Limited. \textit{Integrated Annual Report 2024--25}. Management discussion, revenue by geography (PDF p. 89). \url{https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/ar/annual-report-2024-2025.pdf#page=89}.
+\bibitem{tcs} Tata Consultancy Services Limited. \textit{September 2021 Quarter Results}. Exchange filing, 8 October 2021. Operating results and timing. \url{https://nsearchives.nseindia.com/corporate/TCS_08102021182740_SEIntimationOct8.pdf#page=22}.
+\bibitem{tata} Tata Steel Limited. \textit{Integrated Report and Annual Accounts 2024--25, Natural Capital}. Captive clean coal from Jharia and West Bokaro. \url{https://www.tatasteel.com/investors/integrated-report-2024-25/natural-capital.html}.
+\bibitem{ultramine} UltraTech Cement Limited. \textit{Baga--Bhalag Limestone and Shale Mine, Key Environmental Parameters}. January--March 2025. Project-level quarry disclosure. \url{https://www.ultratechcement.com/content/dam/ultratechcementwebsite/pdf/sustainability-new/state/himachal-pradesh/environmental-data/baga-cement-works/BGCW-ED-KMP-2024-25-Q4-Baga%20Bhalag%20LM.pdf}.
+\bibitem{ultracap} UltraTech Cement Limited. \textit{Financial Results for the Year Ended 31 March 2025}. Consolidated domestic grey cement capacity. \url{https://www.ultratechcement.com/corporate/media/press-releases/UltraTech-Q4FY25-Earnings}.
+\bibitem{wri} World Resources Institute. \textit{Global Power Plant Database}. Supplementary facility inventory used for station matching. \url{https://github.com/wri/global-power-plant-database}.
+\bibitem{yin} Yin, An. \textit{Cenozoic Tectonic Evolution of the Himalayan Orogen as Constrained by Along-Strike Variation of Structural Geometry, Exhumation History, and Foreland Sedimentation}. Earth-Science Reviews 76 (2006), 1--131. \url{https://doi.org/10.1016/j.earscirev.2005.05.004}. Supplementary source: \url{https://faculty.epss.ucla.edu/~yin/05-Publications/papers/091-Yin-2006-ESR.pdf}.
+\end{thebibliography}
+
+\clearpage
+\section*{Appendix A. Reproducibility}
+
+\subsection*{A.1 Files and execution}
+
+The public repository includes code/run.mjs, the complete event-study analysis script, for method inspection. The analysis-window closing prices in event\_prices.csv and the machine-readable reference results in reference\_results.json are withheld from the public repository. Running ``node run.mjs'' using Node.js 18 or later, when those two inputs sit beside the script, writes a fresh results.json and checks numerical estimates and test statistics against the reference results. The script uses standard Node libraries and requires no network access.
+
+The price panel preserves the vendor-supplied closes needed for the four main event windows, the estimation windows, and alternative announcement dates. The columns identify the trading date, Nifty 50 and Nifty Next 50 closes, cohort securities, direct operators, and sector peers. Stock dates follow Indian trading dates. Nifty 50 dates define the trading-session calendar. Returns are computed between successive sessions within each recorded event block. The analysis rejects missing required observations, and NHPC is used only for its Teesta windows. The supplied close series have mixed adjustment conventions, and a uniform total-return series cannot be inferred from them.~\cite{prices,nifty,nextdata,nhpcprices}
+
+\subsection*{A.2 Tickers and estimation windows}
+
+The cohort tickers in rank order are RELIANCE, HDFCBANK, TCS, BHARTIARTL, ICICIBANK, SBIN, INFY, BAJFINANCE, HINDUNILVR, and ITC. Operator tickers are COALINDIA, NTPC, and NHPC. The IT peers are HCLTECH, WIPRO, and TECHM. Bank peers are AXISBANK, KOTAKBANK, and INDUSINDBK. The subgroup results use TCS and INFY for IT, and HDFCBANK, ICICIBANK, and SBIN for banks. Bajaj Finance remains in the top-ten portfolio.~\cite{nsdl,prices,nhpcprices}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table A1.} Estimation and event-window checkpoints}
+\small
+\begin{tabularx}{\linewidth}{@{} L Y{0.28\linewidth} Y{0.28\linewidth} R{0.05\linewidth} R{0.11\linewidth} @{}}
+\toprule
+\textbf{Episode} & \textbf{Estimation dates} & \textbf{Primary window dates} & \textbf{n} & \textbf{Portfolio beta} \\
+\midrule
+Oct 2021 coal & 2021-06-23 to 2021-09-24 & 2021-10-08 to 2021-10-12 & 65 & 0.9668 \\
+Apr 2022 coal & 2022-01-07 to 2022-04-12 & 2022-04-28 to 2022-05-02 & 65 & 0.9785 \\
+Chamoli & 2020-10-21 to 2021-01-21 & 2021-02-05 to 2021-02-09 & 65 & 0.9920 \\
+Teesta & 2023-06-16 to 2023-09-18 & 2023-10-04 to 2023-10-06 & 65 & 0.9855 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Dates are ISO trading dates. Intervening non-trading days are excluded.\end{minipage}
+\end{table}
+
+\subsection*{A.3 Computation and test families}
+
+\begin{enumerate}[label=\arabic*),leftmargin=*,itemsep=0.35em]
+\item Convert prices to daily percentage returns as 100 \ensuremath{\times} (close today \ensuremath{\div} close in the previous session \ensuremath{-} 1). Form equally weighted portfolios and spreads as arithmetic combinations of daily returns. Compound daily returns only for the raw portfolio and index figures. Sum daily residuals for CAR.
+\item For an event window of L sessions and an estimation design matrix X, let z be the sum of the event-window regressor rows, including the intercept. Forecast standard error equals residual standard deviation times the square root of L + z\ensuremath{\prime}(X\ensuremath{\prime}X)\ensuremath{^{-1}}z. Divide CAR by that standard error and use a Student t distribution with n minus the number of fitted coefficients degrees of freedom. The primary model has 65 observations, two coefficients, and 63 degrees of freedom. The model with both indices has three coefficients.
+\item Apply Holm's adjustment within each family. Use 40 stock-level and four portfolio-level primary tests. Treat the four five-session tests, the four alternative-benchmark tests for each benchmark specification, the eight early and delayed windows jointly, the 40 leave-one-out tests, the eight peer-adjusted subgroup tests, the four operator spread tests, and the four equivalence tests at each margin as separate families. Display individual operator and company diagnostic p-values unadjusted where indicated.
+\item Generate 63 out-of-fit placebo blocks by holding out each consecutive three-session block of the primary estimation sample. Forecast the block from the remaining 62 sessions. Compute the portfolio tail share as (1 + count of placebo absolute CARs at least as large as the observed absolute CAR) \ensuremath{\div} 64. For signed breadth, use the distance of the number of positive CARs from five and the same common placebo dates across firms.
+\item For the two one-sided equivalence tests use margins of \ensuremath{\pm}1.0 pp and \ensuremath{\pm}0.5 pp. A 90\% forecast interval shows the unadjusted 5\% equivalence criterion. Apply Holm to the larger of the two one-sided p-values for each of the four episodes at a given margin.
+\item Recentre the October coal study on 5 October 2021 and the Teesta study on 4 October 2023, refitting the same estimation rule. Compare coal and Himalayan means across the six possible allocations of two of the four CARs to each category. Treat the two-sided label-permutation statistic as exploratory.
+\end{enumerate}
+
+\subsection*{A.4 Verification checkpoints for the top-ten and operator study}
+
+For TCS on 11 October 2021, the input closes are \rupee 3,935.65 on the preceding trading session and \rupee 3,685.60 on the event day. The prior and event-day Nifty 50 closes are 17,895.20 and 17,945.95. The primary model returns a beta of 0.859282, an event-day abnormal return of \ensuremath{-}6.684 pp, and a three-session CAR of \ensuremath{-}7.3745 pp. The corresponding four portfolio CARs, in the paper's event order, are \ensuremath{-}0.350792, +0.107898, \ensuremath{-}0.224814, and +0.594342 pp. The public verification script code/verify\_equity\_independently.py recomputes the primary and sensitivity estimates and the exchange spot checks, but requires the withheld price, results, and spot-check inputs.~\cite{prices,nifty}
+
+\subsection*{A.5 Independent estimates and exchange checks}
+
+The public script code/verify\_equity\_independently.py provides a second implementation of the market model using least squares and numerical integration of Student's t tails. It checks the 44 primary CARs and 28 portfolio sensitivity estimates, including their standard errors and two-sided p-values, and verifies the 44 primary Holm adjustments. Running it requires the withheld price panel, results, and spot-check inputs.
+
+For each primary window, I compared its three trading dates and the preceding close with the NSE archive. All 32 index closes matched. With the fitted models held fixed, substituting NSE equity closes moved any of the 40 cohort CARs by at most 0.037 percentage points and any portfolio CAR by less than 0.005 percentage points. This check covers the primary event windows. The models still use the vendor training series.~\cite{bhav,prices,nifty,nextdata}
+
+The 20 July 2023 Reliance financial-services demerger falls in the Teesta estimation window. Omitting that training session gives a Reliance CAR of \ensuremath{-}0.60 pp (p = 0.724) and a portfolio CAR of +0.58 pp (p = 0.146), compared with the original Teesta portfolio CAR of +0.59 pp. The sensitivity omits the same session from both regressions.~\cite{demerger,prices,nifty}
+
+\clearpage
+\section*{Appendix B. Hydropower specifications and provenance}
+
+\subsection*{B.1 Sampling, estimation, and sensitivity}
+
+The companion hydropower working paper matched the CEA daily reports to the Global Hydropower Tracker and Global Power Plant Database using aliases and an approximately 10\% capacity tolerance. It reports 60 matches from the former inventory and 11 from the latter. The daily crossing analysis requires seven complete recent readings through the origin day and a complete next week. The season test uses origins 7 April--24 May and 7 November--15 December 2026. The 2026 seasonal models were fitted only to pre-2026 data. For annual outcomes the first and fifteenth of each month are sampled, with at least 18 observations in each of the current and prior years. A severe year requires two consecutive sampled readings at or above 0.90 no more than 20 days apart.~\cite{hydrowork,ceadaily,gem,wri}
+
+Daily baseline covariates include recent outage fractions, recent generation relative to capacity, calendar timing, log capacity and operating history. The weather extensions use rainfall aggregates, discharge, soil moisture and a snow-depth decline proxy conditioned on temperature. Upstream networks were reconstructed from 30 arc-second flow direction and accumulation layers. With a 2 km outlet search the study reports 138 possible directed links to 40 downstream stations, including indirect links. Plant points can be displaced from their relevant intakes. Logistic models use an L2 penalty. For the later iterations the reported inverse penalty is 0.10, with station and drainage indicators entering at scales one and two. Model selection reused historical periods across ten iterations.~\cite{hydrowork,hydrosheds,imd,openweather}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table B1.} Seasonal Brier scores under alternative weighting}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.16\linewidth} R{0.16\linewidth} R{0.16\linewidth} @{}}
+\toprule
+\textbf{Model} & \textbf{Per window} & \textbf{Per station} & \textbf{Per MW} \\
+\midrule
+Station and region & 0.047204 & 0.057598 & 0.036651 \\
+Earlier ensemble & 0.048532 & 0.058897 & 0.037959 \\
+Upstream network & 0.047436 & 0.057261 & 0.037280 \\
+Expanded ensemble & 0.047948 & 0.058020 & 0.038004 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize All weightings use the same 5,484 windows. Per station gives equal weight to each of 67 station means. Per MW weights each window by monitored capacity.~\cite{hydrowork}\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table B2.} Severe-year probability scores on 282 station-years}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.14\linewidth} R{0.14\linewidth} R{0.14\linewidth} R{0.14\linewidth} @{}}
+\toprule
+\textbf{Forecast} & \textbf{Eastern} & \textbf{Ganga} & \textbf{Indus} & \textbf{Pooled} \\
+\midrule
+Transition probability & 0.19721 & 0.06575 & 0.13036 & 0.12645 \\
+Annual operating model & 0.26296 & 0.05199 & 0.12339 & 0.13212 \\
+Daily history added & 0.20574 & 0.04703 & 0.12399 & 0.11975 \\
+Recurrence added & 0.20766 & 0.04562 & 0.12382 & 0.11967 \\
+Station shrinkage & 0.18046 & 0.05590 & 0.12747 & 0.11896 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Lower Brier score is better. The pooled column weights station-years equally. The source study reports 12 outer folds.~\cite{hydrowork}\end{minipage}
+\end{table}
+
+The absence of exact report release times can make nominal-date comparisons optimistic. A one-day input shift raised the network Brier score from 0.047436 to 0.048072, even though the nominal-date eligibility flag remained in place. Removing seasonal windows whose outcome period touched the first or fifteenth, dates used in earlier annual work, yielded 2,836 windows and 163 positives. The corresponding Brier scores were 0.047047 for the expanded ensemble, 0.048181 for the earlier ensemble, and 0.046331 for station and region.~\cite{hydrowork}
+
+\subsection*{B.2 Cause records and transfer in selected disaster weeks}
+
+The companion study compared 14 selected unit intervals with station totals, dropping the start and end dates to reduce ambiguity from partial days and allowing 0.1 MW for rounding. Of 518 interior cause-days, 449 had reported unavailability consistent with the selected unit entries. Passing the check does not establish that the named cause accounts for the station's entire unavailable capacity.~\cite{hydrowork,ceadaily}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table B3.} Agreement between selected unit-outage intervals and station totals}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.15\linewidth} R{0.15\linewidth} R{0.15\linewidth} @{}}
+\toprule
+\textbf{Recorded reason} & \textbf{Days tested} & \textbf{Passed} & \textbf{Conflicts} \\
+\midrule
+Flood & 153 & 153 & 0 \\
+Electrical faults and cooling\textsuperscript{1} & 180 & 180 & 0 \\
+Intake structure & 23 & 23 & 0 \\
+Maintenance & 162 & 93 & 69 \\
+\textbf{Total} & \textbf{518} & \textbf{449} & \textbf{69} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Two intervals had no interior date. Electrical faults and cooling includes rotor, stator and air-cooler records. All 69 conflicts were in the Bhakra Right maintenance comparison. A passing day means that the aggregate reported unavailable capacity was consistent with the unit entry.~\cite{hydrowork,ceadaily}\end{minipage}
+\end{table}
+
+The selected-disaster exercise uses a different test. Each event year and its successor are excluded from fitting and model selection. Because the remaining data can include observations after the event, this is a diagnostic of transfer across incidents. On the five episodes, the expanded ensemble does not improve the equal-weight mean Brier score over the earlier ensemble. The fixed all-features fit has the lowest equal-weight mean of the compared models, with substantial variation by episode. The numbers cannot be read as prospective early-warning performance.~\cite{hydrowork}
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Table B4.} Selected disaster-week transfer diagnostics}
+\small
+\begin{tabularx}{\linewidth}{@{} L R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} R{0.13\linewidth} @{}}
+\toprule
+\textbf{Episode and anchor} & \textbf{Earlier pair} & \textbf{Expanded} & \textbf{Network} & \textbf{All features} \\
+\midrule
+Sutlej, 9 Aug 2022 & 0.09825 & 0.09825 & 0.10136 & 0.09814 \\
+Floods, 9 Jul 2023 & 0.28319 & 0.28337 & 0.28520 & 0.26930 \\
+Teesta, 4 Oct 2023 & 0.05373 & 0.05374 & 0.05215 & 0.05678 \\
+Malana, 31 Jul 2024 & 0.08272 & 0.08272 & 0.08098 & 0.07933 \\
+Parbati, 25 Jun 2025 & 0.06005 & 0.06063 & 0.06299 & 0.05999 \\
+\textbf{Equal mean} & \textbf{0.11559} & \textbf{0.11574} & \textbf{0.11653} & \textbf{0.11271} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize This comparison excludes each episode year and its successor. It can fit on years after the event, so it measures historical transfer rather than a chronological forecast. Each episode has equal weight in the reported mean.~\cite{hydrowork}\end{minipage}
+\end{table}
+
+\subsection*{B.3 The boundary of independent verification}
+
+The merged edition recalculates the large-cap event study from its event-study price panel. The hydropower model scores, terrain pairs, duration estimates, scenarios, and issuer return clocks are taken from the authored working paper and have not been independently re-estimated. The underlying hydropower panel, scored station-level forecast windows, and companion model and issuer code are not publicly redistributed. The public repository supplies the report, its source, the summary tables and charts, and the arithmetic-check script code/verify\_hydro\_summary.py; running that script requires the corresponding summary-table extracts, which are not publicly redistributed. The public materials do not contain a plant-level refit. That underlying panel would be needed to independently reproduce the station linkage, feature generation, model selection, bootstrap intervals, and individual issuer CARs.~\cite{hydrowork}
+
+Primary documents were checked for the parliamentary seven-station subtotal, NHPC's single-station loss revisions and multi-station claims reconciliation, the reported historic tariff framework, and selected disclosure dates. The appendix distinguishes their verification from reproduction of the statistical studies.~\cite{parljuly,nhpcinitial,nhpcrev,nhpcannual,cerc19,parbatifiling}
+
+\subsection*{B.4 Research assistance}
+
+OpenAI's ChatGPT and Codex assisted with source discovery, extraction, analysis, figure preparation, drafting, and integration. The companion studies are author working papers. The integrated manuscript is a research synthesis and has not undergone independent peer review.~\cite{hydrowork}
+
+\reportcitation{From Rock Belts to Share Prices: Himalayan hydropower, Gondwana coal, and their transmission to Indian GDP and equities}{5}{https://github.com/MuhammadOmarAnsari/rock-belts-to-share-prices}
+
+\end{document}
